@@ -80,13 +80,13 @@ display(distance <span class="keyword">as</span> <span class="unit">m</span>)</c
 
 <p>Tux Studio runs TUX programs and shows their results. Choose the package built for your operating system, distribution, and CPU architecture when release downloads are published.</p>
 <div class="table-wrap"><table><caption>Planned package formats</caption><thead><tr><th scope="col">Platform</th><th scope="col">Package</th><th scope="col">How to install when available</th></tr></thead><tbody>
-<tr><td>Debian, Ubuntu, Linux Mint</td><td><code>.deb</code></td><td>Open the package in your software installer or use <code>sudo apt install ./filename.deb</code>.</td></tr>
-<tr><td>Arch Linux and compatible derivatives</td><td><code>.pkg.tar.zst</code></td><td>Use <code>sudo pacman -U ./filename.pkg.tar.zst</code>.</td></tr>
-<tr><td>Fedora and compatible RPM distributions</td><td><code>.rpm</code></td><td>Use the RPM built for your distribution. On Fedora, use <code>sudo dnf install ./filename.rpm</code>.</td></tr>
-<tr><td>openSUSE</td><td>Distribution-specific <code>.rpm</code></td><td>Use a package built for openSUSE when available. Install it with <code>sudo zypper install ./filename.rpm</code>.</td></tr>
+<tr><td>Debian, Ubuntu, Linux Mint</td><td><code>.deb</code></td><td>Open the package in your software installer or use <code>sudo apt install ./TuxStudio.deb</code>.</td></tr>
+<tr><td>Arch Linux and compatible derivatives</td><td><code>.pkg.tar.zst</code></td><td>Use <code>sudo pacman -U ./TuxStudio.pkg.tar.zst</code>.</td></tr>
+<tr><td>Fedora and compatible RPM distributions</td><td><code>.rpm</code></td><td>Use the RPM built for your distribution. On Fedora, use <code>sudo dnf install ./TuxStudio.rpm</code>.</td></tr>
+<tr><td>openSUSE</td><td>Distribution-specific <code>.rpm</code></td><td>Use a package built for openSUSE when available. Install it with <code>sudo zypper install ./TuxStudio.rpm</code>.</td></tr>
 <tr><td>Windows</td><td>Windows installer or packaged executable</td><td>Choose the Windows download for your architecture and follow its release instructions.</td></tr>
 </tbody></table></div>
-<aside class="note"><strong>The current development build runs from Python source.</strong> Installer downloads for the platforms above are pending. Package commands use example filenames.</aside>
+<aside class="note"><strong>The current development build runs from Python source.</strong></aside>
 <h3>Run the source preview</h3>
 <p>In a Python environment, install PySide6 6.5 or later, then run the current preview file from its directory.</p>
 <figure class="example"><figcaption><span>Terminal commands</span></figcaption><pre><code>python -m pip install 'PySide6&gt;=6.5'
