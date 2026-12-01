@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn TUX, a programming language for mathematics, measurements, and scientific computing.">
+  <title>TUX Language Documentation</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#overview"><span class="mark" aria-hidden="true">T</span> TUX <span class="brand-detail">Language documentation</span></a>
+    <div class="top-actions">
+      <a class="top-link" href="#libraries">Libraries</a>
+      <button id="menu-toggle" type="button" aria-controls="lesson-nav" aria-expanded="false" hidden>Contents</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="lesson-nav">
+      <nav aria-label="Documentation chapters">
+        <p class="nav-heading">Start here</p>
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#installation">Installation</a>
+        <a href="#first-program">Your first program</a>
+        <p class="nav-heading">Learn the language</p>
+        <a href="#values">Variables and types</a>
+        <a href="#numeric">Numeric precision and defaults</a>
+        <a href="#collections">Lists and collections</a>
+        <a href="#operators">Operators and predicates</a>
+        <a href="#decisions">Decisions</a>
+        <a href="#loops">Loops</a>
+        <a href="#functions">Functions</a>
+        <a href="#generators">Generators and yield</a>
+        <a href="#scope">Scope and closures</a>
+        <a href="#objects">Records, classes, and enums</a>
+        <a href="#errors">Handling errors</a>
+        <a href="#modules">Modules and program structure</a>
+        <p class="nav-heading">Scientific computing</p>
+        <a href="#units">Units and measurements</a>
+        <a href="#symbolic">Symbolic mathematics</a>
+        <a href="#libraries">Standard libraries</a>
+        <a href="#exports">Exporting files</a>
+        <a href="#worked-example">Worked example</a>
+        <p class="nav-heading">Reference</p>
+        <a href="#limits">Supported features and limits</a>
+        <a href="#quick-reference">Syntax at a glance</a>
+      </nav>
+      <p class="sidebar-version">Tux Studio 0.13.9.128</p>
+    </aside>
+
+    <main id="main">
+      <section class="hero" id="overview" aria-labelledby="overview-title">
+        <div class="hero-content">
+          <p class="section-label">TUX Language</p>
+          <h1 id="overview-title">A programming language for scientific work.</h1>
+          <p class="lead">Write a formula, give its values real units, and turn it into a program you can run again. TUX brings mathematical notation, measurement arithmetic, scientific libraries, and repeatable reporting into one language.</p>
+          <div class="hero-links">
+            <a class="button primary" href="#first-program">Start learning</a>
+            <a class="button secondary" href="#units">Explore units</a>
+          </div>
+        </div>
+        <figure class="example hero-example">
+          <figcaption><span>Measurements in TUX</span></figcaption>
+          <pre><code data-run="mixed-distance"><span class="keyword">const</span> distance = <span class="number">1.2</span> <span class="unit">km</span> + <span class="number">300</span> <span class="unit">m</span>
+display(distance <span class="keyword">as</span> <span class="unit">m</span>)</code></pre>
+          <div class="result"><span>Result</span><code>1500 m</code></div>
+        </figure>
+      </section>
+
+      <div class="capabilities" aria-label="What TUX can do">
+        <div><h2>Calculate with units</h2><p>Write <code>9.81 m/s^2</code> directly. Convert compatible units and catch mismatched dimensions.</p></div>
+        <div><h2>Choose your precision</h2><p>Use exact fractions and decimals, or show algebra and equation-solving steps with symbolic math.</p></div>
+        <div><h2>Go from data to results</h2><p>Filter a loop with <code>where</code> and <code>take</code>, use 181 science functions, and export results with <code>!!export</code>.</p></div>
+      </div>
+
+      <section id="installation"><h2>Installation</h2>
+
+<p>Tux Studio runs TUX programs and shows their results. Choose the package built for your operating system, distribution, and CPU architecture when release downloads are published.</p>
+<div class="table-wrap"><table><caption>Planned package formats</caption><thead><tr><th scope="col">Platform</th><th scope="col">Package</th><th scope="col">How to install when available</th></tr></thead><tbody>
+<tr><td>Debian, Ubuntu, Linux Mint</td><td><code>.deb</code></td><td>Open the package in your software installer or use <code>sudo apt install ./filename.deb</code>.</td></tr>
+<tr><td>Arch Linux and compatible derivatives</td><td><code>.pkg.tar.zst</code></td><td>Use <code>sudo pacman -U ./filename.pkg.tar.zst</code>.</td></tr>
+<tr><td>Fedora and compatible RPM distributions</td><td><code>.rpm</code></td><td>Use the RPM built for your distribution. On Fedora, use <code>sudo dnf install ./filename.rpm</code>.</td></tr>
+<tr><td>openSUSE</td><td>Distribution-specific <code>.rpm</code></td><td>Use a package built for openSUSE when available. Install it with <code>sudo zypper install ./filename.rpm</code>.</td></tr>
+<tr><td>Windows</td><td>Windows installer or packaged executable</td><td>Choose the Windows download for your architecture and follow its release instructions.</td></tr>
+</tbody></table></div>
+<aside class="note"><strong>The current development build runs from Python source.</strong> Installer downloads for the platforms above are pending. Package commands use example filenames.</aside>
+<h3>Run the source preview</h3>
+<p>In a Python environment, install PySide6 6.5 or later, then run the current preview file from its directory.</p>
+<figure class="example"><figcaption><span>Terminal commands</span></figcaption><pre><code>python -m pip install 'PySide6&gt;=6.5'
+python TuxStudio_DEMO_0_13_9_128.py</code></pre></figure>
+<h3>About TUX and Tux Studio</h3>
+<p>TUX was created by <strong>Aleksandar Arsić</strong>, a software developer from Serbia. TUX is the language you write. Its current lexer, parser, and interpreter are implemented in Python. Tux Studio is the desktop editor and runner, built with Python and PySide6, the Qt bindings for Python.</p>
+
+      </section>
+
+      <section id="first-program">
+        <h2>Your first program</h2>
+        <p>Start with a TUX document in Tux Studio. Enter the example below and choose <strong>Run</strong>. The console shows the values passed to <code>display()</code>. The examples on this site are self-contained, so you can run each in a fresh document.</p>
+        <figure class="example">
+          <figcaption><span>Text, arithmetic, and a comment</span></figcaption>
+          <pre><code data-run="first-program"># Each display call prints a result.
+display("Hello, science!")
+display(2 + 3 * 4)</code></pre>
+          <div class="result"><span>Result</span><code>Hello, science!<br>14</code></div>
+        </figure>
+        <p>Write one statement per line. Text goes in double quotes, and <code>#</code> begins a comment. Parentheses let you choose the order of operations, so <code>(2 + 3) * 4</code> gives <code>20</code>.</p>
+      </section>
+
+      <div class="lesson-extension"><h3>Read and write literals</h3>
+<p>Use <code>/* … */</code> for a multiline comment. Whole-number literals may use underscores to group digits and prefixes such as <code>0b</code>, <code>0o</code>, or <code>0x</code> for different bases. Use scientific notation for a value such as <code>6.02e23</code>. Ordinary strings support escape sequences, and <code>raw"…"</code> preserves a backslash as text.</p><figure class="example"><figcaption><span>Try several literal forms</span></figcaption><pre><code data-run="literal-forms">/* Group digits when it helps readability. */
+display(1_000, 0b1010, 0o12, 0xFF)
+display(raw&quot;data\sample&quot;)</code></pre><div class="result"><span>Result</span><code>1000 10 10 255<br>data\sample</code></div></figure></div>
+      <div class="lesson-extension"><h3>Build messages from values</h3><p>Put an expression inside braces in an ordinary string to insert its value. Double the braces to show them literally. Triple quotes can span multiple lines.</p><figure class="example"><figcaption><span>Insert a count in a message</span></figcaption><pre><code data-run="interpolation">const site = &quot;North&quot;
+const count = 12
+display(&quot;{site}: {count} observations&quot;)</code></pre><div class="result"><span>Result</span><code>North: 12 observations</code></div></figure></div>
+      <section id="values">
+        <h2>Variables and types</h2>
+        <p>Use <code>const</code> for a value that stays fixed and <code>var</code> when the value will change. Add <code>as</code> followed by a type when you want to specify what a name can hold.</p>
+        <figure class="example">
+          <figcaption><span>Name a value and update a counter</span></figcaption>
+          <pre><code data-run="variables">const sampleName = "Pond A"
+var samples as int = 2
+samples += 1
+display(sampleName)
+display(samples)</code></pre>
+          <div class="result"><span>Result</span><code>Pond A<br>3</code></div>
+        </figure>
+        <div class="table-wrap">
+          <table>
+            <caption>Common value types</caption>
+            <thead><tr><th scope="col">Type</th><th scope="col">Example</th><th scope="col">Use it for</th></tr></thead>
+            <tbody>
+              <tr><td><code>int</code></td><td><code>42</code></td><td>Counts, indices, and whole-number arithmetic.</td></tr>
+              <tr><td><code>int8</code>–<code>int64</code>, <code>uint8</code>–<code>uint64</code></td><td><code>var byteValue as uint8 = 255</code></td><td>Range-checked signed and unsigned integers.</td></tr>
+              <tr><td><code>float</code></td><td><code>3.14</code></td><td>Approximate real values, such as a result involving π.</td></tr>
+              <tr><td><code>float64</code></td><td><code>float64(0.1)</code></td><td>Explicit binary floating-point values.</td></tr>
+              <tr><td><code>decimal</code></td><td><code>decimal("0.1")</code></td><td>Arithmetic expressed in base ten.</td></tr>
+              <tr><td><code>fraction</code></td><td><code>fraction{1, 3}</code></td><td>Exact rational values, such as ratios and proportions.</td></tr>
+              <tr><td><code>complex</code></td><td><code>2 + 3i</code></td><td>Numbers with real and imaginary parts.</td></tr>
+              <tr><td><code>bool</code></td><td><code>true</code></td><td>Conditions and yes-or-no results.</td></tr>
+              <tr><td><code>string</code></td><td><code>"Pond A"</code></td><td>Text, labels, and chemical formulas passed as input.</td></tr>
+              <tr><td><code>number</code></td><td><code>var ratio as number = fraction{1, 3}</code></td><td>Accepts integers, floating-point values, decimals, fractions, and complex numbers.</td></tr>
+              <tr><td><code>any</code></td><td><code>var value as any = "TUX"</code></td><td>Accepts values of any supported type, including measurements, collections, and null.</td></tr>
+              <tr><td><code>null</code></td><td><code>null</code></td><td>A missing or unavailable value.</td></tr>
+              <tr><td>Measurement</td><td><code>250 mL</code></td><td>Numbers that carry a physical unit.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="example">
+          <figcaption><span>Keep a proportion exact</span></figcaption>
+          <pre><code data-run="numeric-types">const share as fraction = fraction{1, 3}
+display(share + share)
+display(decimal("0.1") + decimal("0.2"))</code></pre>
+          <div class="result"><span>Result</span><code>2/3<br>0.3</code></div>
+        </figure>
+        <aside class="note"><strong>Choose the numeric type based on what the result means.</strong> A proportion such as one third can stay exact as a fraction until you need a decimal approximation.</aside>
+      </section>
+
+      <section id="numeric"><h2>Numeric precision and defaults</h2>
+
+<p>The declarations below show how to write each basic value in a program. Fixed-width integers come in signed and unsigned 8-, 16-, 32-, and 64-bit forms. Out-of-range assignments are rejected.</p>
+<figure class="example"><figcaption><span>Declare basic types in sequence</span></figcaption><pre><code data-run="basic-declarations">const whole as int = 7
+const signed as int16 = -20
+const unsigned as uint8 = 255
+const approximate as float = 3.14
+const binary as float64 = float64(0.1)
+const baseTen as decimal = decimal(&quot;0.1&quot;)
+const ratio as fraction = fraction{1, 3}
+const amplitude as complex = 2 + 3i
+const ready as bool = true
+const title as string = &quot;TUX&quot;
+const numeric as number = ratio
+var flexible as any = &quot;pending&quot;
+flexible = [7, 8]
+const missing as int? = null
+const length as m = 25 cm
+
+display(whole, signed, unsigned, approximate)
+display(binary, baseTen, ratio, amplitude)
+display(ready, title, numeric, flexible, missing)
+display(length)</code></pre></figure>
+<h3>Choose a numeric representation</h3>
+<p><code>number</code> is a type constraint for accepting numeric values. It preserves the input’s numeric representation. Arithmetic still follows the rules of those representations. A typed <code>any</code> value can also change from text to a list or a measurement. Use <code>is</code> to check what it currently holds before using type-specific operations.</p>
+<p><code>float64(value)</code> requests an explicit conversion to binary floating point. <code>decimal("0.1")</code> creates a base-ten value from the digits you supply. <code>decimal(5)</code> as a type keeps five significant digits. <code>float(2)</code> as a type rounds to two decimal places. Mixing explicitly typed <code>float64</code> values with decimals requires a conversion. Exact fraction arithmetic accepts integers and fractions.</p>
+<figure class="example"><figcaption><span>Compare significant digits and decimal places</span></figcaption><pre><code data-run="precision-types">var significant as decimal(5) = 1 / 3
+var places as float(2) = 1 / 3
+display(significant)
+display(places)</code></pre><div class="result"><span>Result</span><code>0.33333<br>0.33</code></div></figure>
+<h3>Default values</h3>
+<p>A <code>const</code> declaration requires an initializer. A <code>var</code> can omit it when its type accepts a default. Leave the annotation off entirely to use <code>any</code>.</p>
+<div class="table-wrap"><table><caption>Defaults for variables declared without an initializer</caption><thead><tr><th scope="col">Type</th><th scope="col">Initial value</th></tr></thead><tbody>
+<tr><td><code>int</code>, <code>number</code>, <code>float</code>, <code>float64</code>, <code>decimal</code>, <code>decimal(n)</code>, <code>float(n)</code></td><td>Zero, represented in the declared type.</td></tr>
+<tr><td><code>bool</code> and <code>string</code></td><td><code>false</code> and <code>""</code>, respectively.</td></tr>
+<tr><td><code>any</code>, unannotated variables, and a nullable type such as <code>int?</code></td><td><code>null</code>.</td></tr>
+<tr><td><code>list(T)</code> and <code>dict(K, V)</code></td><td>An empty list and an empty dictionary, respectively.</td></tr>
+<tr><td><code>fraction</code>, <code>complex</code>, fixed-width integers, measurements, and plain <code>list</code>, <code>tuple</code>, or <code>dict</code></td><td>Supply an initializer.</td></tr>
+</tbody></table></div>
+<figure class="example"><figcaption><span>Inspect typed defaults</span></figcaption><pre><code data-run="default-values">var count as int
+var reading as float64
+var enabled as bool
+var title as string
+var pending as any
+var samples as list(int)
+var readings as dict(string, int)
+
+display(count, reading, enabled)
+display(title == &quot;&quot;, pending, samples.len(), readings.len())</code></pre><div class="result"><span>Result</span><code>0 0 false<br>true null 0 0</code></div></figure><aside class="note"><strong><code>any</code> and <code>number</code> serve different purposes.</strong> Use <code>any</code> for heterogeneous inputs that your code will inspect. Use <code>number</code> when the caller must supply a numeric value. Use a unit annotation such as <code>as m</code> for a compatible measured length.</aside>
+      </section>
+
+      <section id="collections">
+        <h2>Lists and collections</h2>
+        <p>A list holds values in order. Its first position is <code>0</code>. Use <code>.len()</code> to get the number of values and <code>.append()</code> to add another one. A typed list such as <code>list(int)</code> specifies the element type.</p>
+        <figure class="example">
+          <figcaption><span>Collect repeated observations</span></figcaption>
+          <pre><code data-run="lists">var counts as list(int) = [12, 8, 15]
+counts.append(10)
+display(counts[0])
+display(counts.len())</code></pre>
+          <div class="result"><span>Result</span><code>12<br>4</code></div>
+        </figure>
+        <p>A tuple groups a fixed set of values. A dictionary gives values names you can look up by key. A list of lists can represent rows of a matrix.</p>
+        <figure class="example">
+          <figcaption><span>Read coordinates and look up a count</span></figcaption>
+          <pre><code data-run="collections">const point = (3, 4)
+const observations = {"north": 12, "south": 8}
+const grid = [[1, 2], [3, 4]]
+display(point[1])
+display(observations["north"])
+display(grid[1][0])</code></pre>
+          <div class="result"><span>Result</span><code>4<br>12<br>3</code></div>
+        </figure>
+      </section>
+
+      <div class="lesson-extension"><h3>Type a collection at its boundary</h3>
+<p>Use <code>list(int)</code> to keep only integers in a list and <code>dict(string, int)</code> to specify the key and value types. <code>tuple(int)</code> describes a tuple whose items are integers. Two bindings in a dictionary loop receive its key and value.</p><figure class="example"><figcaption><span>Build a table of named counts</span></figcaption><pre><code data-run="typed-collections">var bySite as dict(string, int) = {&quot;north&quot;: 12, &quot;south&quot;: 8}
+const bounds as tuple(int) = (8, 12)
+bySite[&quot;east&quot;] = 9
+for !site, !count in bySite {
+    display(site, count)
+}
+display(bounds[0])</code></pre><div class="result"><span>Result</span><code>north 12<br>south 8<br>east 9<br>8</code></div></figure></div>
+      <section id="operators"><h2>Operators and predicates</h2>
+
+<p>TUX supports arithmetic, comparisons, membership tests, and word-based predicates in the same expression. The words <code>and</code>, <code>or</code>, <code>not</code>, and <code>xor</code> express boolean operations. Use <code>in</code> and <code>not in</code> to test membership.</p>
+<div class="table-wrap"><table><caption>Operator families</caption><thead><tr><th scope="col">Purpose</th><th scope="col">Operators and forms</th></tr></thead><tbody>
+<tr><td>Arithmetic</td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code> (floor division), <code>%</code> (remainder), <code>**</code> (power)</td></tr>
+<tr><td>Compare</td><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td></tr>
+<tr><td>Test a type or property</td><td><code>is</code>, <code>is not</code>, <code>is divisible by</code></td></tr>
+<tr><td>Bit operations</td><td><code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code></td></tr>
+<tr><td>Ranges and pipelines</td><td><code>..</code> includes the endpoint, <code>..&lt;</code> excludes it, and <code>|&gt;</code> passes a value into a call.</td></tr>
+</tbody></table></div>
+<p>The built-in predicates include <code>even</code>, <code>odd</code>, <code>prime</code>, <code>positive</code>, <code>negative</code>, <code>zero</code>, <code>nonzero</code>, <code>whole</code>, <code>empty</code>, <code>nonempty</code>, <code>uppercase</code>, <code>lowercase</code>, <code>alphabetic</code>, <code>numeric</code>, and <code>alphanumeric</code>. Use each with an appropriate input, such as a number for <code>even</code> or text for <code>alphabetic</code>.</p>
+<figure class="example"><figcaption><span>Read a condition as words</span></figcaption><pre><code data-run="word-conditions">const reading = 12
+if reading is positive and reading is divisible by 3 then display(&quot;Use this reading&quot;)
+unless reading is odd {
+    display(&quot;The reading is even&quot;)
+}
+const category = if reading is prime then &quot;prime&quot; else &quot;not prime&quot;
+display(category)</code></pre><div class="result"><span>Result</span><code>Use this reading<br>The reading is even<br>not prime</code></div></figure><aside class="note"><strong>A condition can read like a sentence.</strong> Use <code>unless</code> for a negated condition, <code>then</code> for a one-line branch, and <code>if condition then value else value</code> where an expression must produce a value.</aside>
+      </section>
+
+      <section id="decisions">
+        <h2>Decisions</h2>
+        <p>Use <code>if</code> to run a block when a condition is true. Add <code>else</code> for the other case. Compare values with <code>==</code>, <code>&lt;</code>, or <code>&gt;=</code>, and combine conditions with <code>and</code>, <code>or</code>, and <code>not</code>.</p>
+        <figure class="example">
+          <figcaption><span>Identify a usable reading</span></figcaption>
+          <pre><code data-run="decisions">const reading = 18
+if reading &gt;= 10 and reading &lt;= 20 {
+    display("Within range")
+} else {
+    display("Check the reading")
+}</code></pre>
+          <div class="result"><span>Result</span><code>Within range</code></div>
+        </figure>
+        <aside class="note"><strong><code>=</code> assigns a value. <code>==</code> compares two values.</strong> This distinction matters whenever a condition checks for an exact match.</aside>
+      </section>
+
+      <section id="loops">
+        <h2>Loops</h2>
+        <p>Use <code>for</code> when there is a collection or a range to visit. The <code>!</code> in <code>for !count</code> introduces a loop variable. A range such as <code>1 .. 3</code> includes both endpoints.</p>
+        <figure class="example">
+          <figcaption><span>Visit a range, then add the values in a list</span></figcaption>
+          <pre><code data-run="for-loop">for !step in 1 .. 3 {
+    display(step)
+}
+
+var total as int = 0
+for !count in [12, 8, 15] {
+    total += count
+}
+display(total)</code></pre>
+          <div class="result"><span>Result</span><code>1<br>2<br>3<br>35</code></div>
+        </figure>
+        <p>Use <code>while</code> when the stopping point depends on a condition. Update a value inside the loop so the condition can eventually become false.</p>
+        <figure class="example">
+          <figcaption><span>Double until a threshold is reached</span></figcaption>
+          <pre><code data-run="while-loop">var population as int = 5
+while population &lt; 40 {
+    population *= 2
+}
+display(population)</code></pre>
+          <div class="result"><span>Result</span><code>40</code></div>
+        </figure>
+      </section>
+
+
+      <div class="lesson-extension">
+        <h3 id="loop-modifiers">Control how iteration selects values</h3>
+        <p>Write <code>step</code> after an integer range to set the stride. <code>where</code> filters values, <code>skip</code> discards initial values, and <code>take</code> caps the number passed through that stage. The order of these modifiers matters. <code>where … take 2</code> finds up to two matches, while <code>take 2 where …</code> checks only the first two candidates.</p>
+<figure class="example"><figcaption><span>Select two matching values from a stepped range</span></figcaption><pre><code data-run="loop-modifiers">for !n in 1 .. 20 step 2 where n is divisible by 3 take 2 {
+    display(n)
+}</code></pre><div class="result"><span>Result</span><code>3<br>9</code></div></figure>
+        <div class="table-wrap"><table><caption>Iteration clauses</caption><thead><tr><th scope="col">Clause</th><th scope="col">Purpose</th></tr></thead><tbody>
+        <tr><td><code>step 2</code></td><td>Advance through an integer range in increments of two. Supply a positive step for both ascending and descending ranges.</td></tr>
+        <tr><td><code>where condition</code> / <code>until condition</code></td><td>Include matching values or stop when a condition first becomes true.</td></tr>
+        <tr><td><code>skip n</code> / <code>take n</code></td><td>Skip or keep up to <code>n</code> values at that point in the iteration.</td></tr>
+        <tr><td><code>distinct</code> / <code>reverse</code></td><td>Drop duplicate rows or reverse the remaining order.</td></tr>
+        <tr><td><code>with index !i</code></td><td>Bind an index. The optional <code>!i(1)</code> sets the starting offset. With filtering alone, the index identifies the position in the source.</td></tr>
+        <tr><td><code>along !other in values strict</code></td><td>Visit collections in parallel. The optional <code>strict</code> requires equal lengths.</td></tr>
+        <tr><td><code>completed { … }</code> / <code>empty { … }</code></td><td>Run when an applicable loop ends without <code>break</code>, or when its body never runs. Both clauses can run for an empty iteration.</td></tr>
+        </tbody></table></div>
+<figure class="example"><figcaption><span>Read paired observations and reshape a stream</span></figcaption><pre><code data-run="loop-parallel">for !site in [&quot;A&quot;, &quot;B&quot;] along !count in [8, 10] strict with index !i(1) {
+    display(i, site, count)
+}
+for !n in [1, 1, 2, 3, 4] distinct skip 1 take 2 reverse {
+    display(n)
+} completed {
+    display(&quot;complete&quot;)
+}</code></pre><div class="result"><span>Result</span><code>1 A 8<br>2 B 10<br>3<br>2<br>complete</code></div></figure>
+        <h3>Other loop forms</h3>
+        <p><code>repeat n { … }</code> runs a fixed number of times. Add <code>with index !i</code> to name the iteration index. <code>until condition { … }</code> tests before each pass. <code>repeat { … } until condition</code> and <code>do { … } while condition</code> both run the body at least once. <code>forever { … }</code> repeats until control leaves the loop. Use <code>break</code> to stop and <code>continue</code> to begin the next iteration. A label lets either statement target an enclosing loop.</p>
+<figure class="example"><figcaption><span>Repeat three times and use a counter loop</span></figcaption><pre><code data-run="more-loops">repeat 3 with index !i(1) {
+    display(i)
+}
+for (!n = 0; n &lt; 5; n++ with step 2) {
+    display(n)
+}</code></pre><div class="result"><span>Result</span><code>1<br>2<br>3<br>0<br>2<br>4</code></div></figure>
+      </div>
+
+      <section id="functions">
+        <h2>Functions</h2>
+        <p>Define a reusable calculation with <code>func</code>. Put its input parameters in parentheses and its return type after <code>as</code>. Use <code>return</code> to send the result back to the caller.</p>
+        <figure class="example">
+          <figcaption><span>Define and call a function</span></figcaption>
+          <pre><code data-run="functions">func square(value as int) as int {
+    return value * value
+}
+display(square(6))</code></pre>
+          <div class="result"><span>Result</span><code>36</code></div>
+        </figure>
+        <p>Functions can combine types, loops, and validation. The next example accepts a list of integers and returns an exact mean. Rejecting an empty list gives callers a clear reason the calculation cannot run.</p>
+        <figure class="example">
+          <figcaption><span>Turn a loop into a reusable calculation</span></figcaption>
+          <pre><code data-run="exact-mean">func exactMean(counts as list(int)) as fraction {
+    if counts.len() == 0 {
+        throw ValueError("Supply at least one count")
+    }
+    var total as int = 0
+    for !count in counts {
+        total += count
+    }
+    return fraction{total, counts.len()}
+}
+display(exactMean([2, 4, 5]))</code></pre>
+          <div class="result"><span>Result</span><code>11/3</code></div>
+        </figure>
+      </section>
+
+
+      <div class="lesson-extension">
+        <h3>Accept several numeric representations</h3>
+        <p>A function may accept <code>number</code> parameters and return an <code>int</code>. The return annotation still applies on every path. This example uses a type check before adding two whole numbers.</p>
+<figure class="example"><figcaption><span>Use a numeric parameter with an integer return</span></figcaption><pre><code data-run="number-parameters">func test(a as number, b as number) as int {
+    if a is int and b is int then return a + b
+    return 0
+}
+display(test(2, 3))
+display(test(fraction{1, 2}, 3))</code></pre><div class="result"><span>Result</span><code>5<br>0</code></div></figure>
+        <h3>Branch by input type and return a union</h3>
+        <p>A return annotation such as <code>as int | string</code> permits either type. Within one function, a block led by <code>value is string</code>, <code>value is int</code>, or <code>value is list</code> selects behavior for that input. Include the value name before <code>is</code>. This is type-based branching in one function, and each call returns one value from the union.</p>
+<figure class="example"><figcaption><span>Handle text, integers, and lists in one function</span></figcaption><pre><code data-run="union-return">func describe(value as any) as int | string {
+    value is string {
+        return value.len()
+    }
+    value is int {
+        return &quot;whole number&quot;
+    }
+    value is list {
+        return value.len()
+    }
+    return &quot;other&quot;
+}
+display(describe(&quot;TUX&quot;))
+display(describe(3))
+display(describe([3, 4]))</code></pre><div class="result"><span>Result</span><code>3<br>whole number<br>2</code></div></figure>
+        <p>To return several values together, return a tuple such as <code>(minimum, maximum)</code> with a tuple return type. Use <code>int?</code> when a result can be an integer or <code>null</code>.</p>
+        <h3>Defaults, contracts, and compact functions</h3>
+        <p>A parameter can have a default, such as <code>increment as int = 1</code>. <code>require</code> checks a precondition on the inputs. <code>ensures</code> checks a postcondition and can refer to <code>result</code>. Use <code>=&gt;</code> for a function whose body is one expression. To make an anonymous function, bind a lambda such as <code>!x =&gt; x * x</code>.</p>
+<figure class="example"><figcaption><span>Check a contract and pass a value into a call</span></figcaption><pre><code data-run="contracts-and-pipe">func increase(value as int, increment as int = 1) as int
+require increment &gt;= 0
+ensures result &gt;= value
+=&gt; value + increment
+
+display(5 |&gt; increase())
+const square = !x =&gt; x * x
+display(square(4))</code></pre><div class="result"><span>Result</span><code>6<br>16</code></div></figure>
+        <p><code>with alias("otherName")</code> declares another callable name for a function. <code>pure func</code> marks a restricted scalar function whose body must be safe for pure evaluation. Where caching is supported, <code>pure cached func</code> can reuse results for repeated scalar inputs.</p>
+      </div>
+
+      <section id="generators"><h2>Generators and yield</h2>
+
+<p>A function that contains <code>yield</code> can return a generator. Each time the caller requests the next item, execution resumes where the generator paused. An annotation such as <code>generator&lt;int&gt;</code> describes the type of each yielded item. Iterate over it directly or use <code>collect … as list take n</code> to gather a bounded prefix.</p>
+<figure class="example"><figcaption><span>Yield squares one at a time</span></figcaption><pre><code data-run="typed-generator">func squares(limit as int) as generator&lt;int&gt; {
+    var n as int = 1
+    while n &lt;= limit {
+        yield n * n
+        n += 1
+    }
+}
+const firstThree = collect squares(10) as list take 3
+display(firstThree)</code></pre><div class="result"><span>Result</span><code>[1, 4, 9]</code></div></figure><figure class="example"><figcaption><span>Build a lazy sequence from a range</span></figcaption><pre><code data-run="generator-expression">const sequence = yield n * n for !n in 1 .. 10
+const firstFour = collect sequence as list take 4
+display(firstFour)</code></pre><div class="result"><span>Result</span><code>[1, 4, 9, 16]</code></div></figure><aside class="note"><strong><code>yield</code> pauses a generator. <code>return</code> ends it.</strong> Generators also recognize <code>yield from</code> for delegation and <code>yield value when condition</code> for a conditional yield. In this build use a <code>while</code> loop for a yielding loop in a function, or a generator expression for <code>for</code>-style syntax. A generator function uses a bare <code>return</code> to end early. Function contracts are unavailable on generators.</aside>
+      </section>
+
+      <section id="scope"><h2>Scope and closures</h2>
+
+<p>A declaration inside a function or block belongs to that scope. A function can read a name in an enclosing scope and assign to an existing mutable binding there. Declaring a new variable with the same name creates a local binding instead.</p>
+<figure class="example"><figcaption><span>Update an existing name from a function</span></figcaption><pre><code data-run="scope-mutation">var total as int = 1
+func update() {
+    total += 2
+}
+update()
+display(total)</code></pre><div class="result"><span>Result</span><code>3</code></div></figure><aside class="note"><strong><code>outer</code> is recognized by the parser in 0.13.9.128.</strong> The interpreter rejects an <code>outer name</code> statement in this build. To keep a value accessible outside a function, declare it in the enclosing scope as above, or return it and store it in the caller.</aside>
+      </section>
+
+      <section id="objects"><h2>Records, classes, and enums</h2>
+
+<p>Use a <code>record</code> for named fields, an <code>enum</code> for a set of named integer values, and a <code>class</code> for fields combined with methods. A class can use <code>init</code> to initialize an instance. Within a method, <code>me</code> names the current instance.</p>
+<figure class="example"><figcaption><span>Give data and states meaningful names</span></figcaption><pre><code data-run="records-and-enums">record Sample {
+    name as string = &quot;North&quot;
+    count as int = 3
+}
+enum Level { Low, Medium, High = 5 }
+const sample = Sample()
+display(sample.name, sample.count)
+display(Level.High)</code></pre><div class="result"><span>Result</span><code>North 3<br>5</code></div></figure><figure class="example"><figcaption><span>Set an instance field in a constructor</span></figcaption><pre><code data-run="class-constructor">class Counter {
+    var count as int = 0
+    init(start as int) {
+        me.count = start
+    }
+    public func read() as int {
+        return me.count
+    }
+}
+const counter = Counter(5)
+display(counter.read())</code></pre><div class="result"><span>Result</span><code>5</code></div></figure>
+<p>Classes support <code>extends</code> for inheritance and <code>override</code> for a method that replaces a base implementation. Records use field defaults for construction in this build. Use <code>error Name { }</code> to declare a custom error type and catch it by name. The runtime does not support fields on custom errors in this release.</p>
+
+      </section>
+
+      <section id="errors">
+        <h2>Handling errors</h2>
+        <p>Use <code>throw</code> when a function cannot produce a sensible result. Use <code>try</code> and <code>catch</code> when the caller can respond to a particular error. Catch the specific error you expect so other failures stay visible.</p>
+        <figure class="example">
+          <figcaption><span>Catch an incompatible measurement</span></figcaption>
+          <pre><code data-run="catch-unit">try {
+    display(10 m + 2 s)
+} catch UnitError {
+    display("Distance and time cannot be added.")
+}</code></pre>
+          <div class="result"><span>Result</span><code>Distance and time cannot be added.</code></div>
+        </figure>
+      </section>
+
+      <div class="lesson-extension"><h3>Recover a value or clean up after a block</h3>
+<p><code>try … catch … finally</code> lets you handle a typed failure and run cleanup afterward. <code>defer</code> schedules an expression or block when the current scope exits. Use a fallback only when it has a sensible meaning for the program.</p><figure class="example"><figcaption><span>Order work and scope-exit actions</span></figcaption><pre><code data-run="deferred-cleanup">func report() {
+    defer display(&quot;Finished reporting&quot;)
+    display(&quot;Writing the result&quot;)
+}
+report()</code></pre><div class="result"><span>Result</span><code>Writing the result<br>Finished reporting</code></div></figure></div>
+      <div class="lesson-extension"><h3>Handle a missing value or a failed calculation</h3><p>Use <code>??</code> when a value may be <code>null</code>. Use <code>expression recover fallback</code> to supply a replacement after a catchable error. <code>attempt expression</code> returns a dictionary with <code>ok</code>, <code>value</code>, and <code>error</code> fields so the program can decide what to do next.</p><figure class="example"><figcaption><span>Recover safely where a fallback is meaningful</span></figcaption><pre><code data-run="recovery-expressions">add convert
+const observation as int? = null
+display(observation ?? 0)
+display(convert.int(&quot;missing&quot;) recover -1)
+const outcome = attempt convert.int(&quot;12&quot;)
+if outcome.ok {
+    display(outcome.value)
+}</code></pre><div class="result"><span>Result</span><code>0<br>-1<br>12</code></div></figure></div>
+      <section id="modules"><h2>Modules and program structure</h2>
+
+<p>Use <code>add</code> for libraries. A module alias gives the imported namespace another name, and selective imports bind individual members directly. To import a local TUX source file, use a quoted relative path and an alias, such as <code>add "helpers.tux" as helpers</code>. The runner needs access to the file. Local modules can contain function declarations, constants, and imports.</p>
+<figure class="example"><figcaption><span>Use an alias and a selected member</span></figcaption><pre><code data-run="module-imports">add stats as statistics
+add math.{abs}
+display(statistics.mean([2, 4, 6]))
+display(abs(-6))</code></pre><div class="result"><span>Result</span><code>4<br>6</code></div></figure>
+<p>Use <code>display</code> for a new output line and <code>write</code> for text without a trailing newline. <code>displayInfo</code>, <code>displaySuccess</code>, <code>displayWarning</code>, and <code>displayError</code> label console messages. Studio can handle interactive input calls such as <code>input</code> when a running program asks for a response.</p>
+<p>In a larger document, keep imports and custom units at the top, then declare functions, prepare input data, and calculate and report results. The language also supports top-level <code>permissions { … }</code> and <code>limits { … }</code> declarations. These are execution settings and are subject to the runtime profile.</p>
+
+      </section>
+
+      <div class="lesson-extension"><h3>Show a table or progress indicator</h3><p><code>display.table(headers, rows)</code> presents rectangular data. <code>display.progress(label, maximum)</code> returns a handle. Call <code>.update(value)</code> to report progress and <code>.finish()</code> when the work is complete.</p><figure class="example"><figcaption><span>Show a summary table and progress</span></figcaption><pre><code data-run="rich-console">display.table([&quot;Site&quot;, &quot;Count&quot;], [[&quot;North&quot;, 12], [&quot;South&quot;, 8]])
+const progress = display.progress(&quot;Observations&quot;, 2)
+progress.update(1)
+progress.finish()</code></pre><div class="result"><span>Result</span><code>A table and a completed progress indicator appear in Studio.</code></div></figure></div>
+      <section id="units">
+        <h2>Units and measurements</h2>
+        <p>Put a unit symbol after the number, separated by a space. <code>250 mL</code> is a measurement. <code>"250 mL"</code> is text. When a measurement participates in arithmetic, TUX tracks the dimensions and can convert compatible units.</p>
+        <aside class="note"><strong>Write units directly in formulas, without quotes.</strong> That built-in syntax is a distinctive part of TUX. Other languages also support units. F# uses forms such as <code>1.0&lt;m&gt;</code>, and Julia’s Unitful package uses forms such as <code>1u"m"</code>. <a href="https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/units-of-measure">F# units of measure</a> · <a href="https://juliaphysics.github.io/Unitful.jl/stable/">Julia Unitful</a></aside>
+
+        <h3>Convert compatible units with <code>as</code></h3>
+        <p>Write <code>measurement as unit</code> to express the same quantity in a different unit. When you are converting the result of a calculation, wrap the calculation in parentheses.</p>
+        <figure class="example">
+          <figcaption><span>Convert lengths and speeds</span></figcaption>
+          <pre><code data-run="conversion">display(250 mL as L)
+display((1.2 km + 300 m) as m)
+display(36 km/h as m/s)</code></pre>
+          <div class="result"><span>Result</span><code>0.25 L<br>1500 m<br>10 m/s</code></div>
+        </figure>
+
+        <h3>Build compound units</h3>
+        <p>Inside a unit expression, use <code>*</code> to multiply units, <code>/</code> to divide them, and <code>^</code> for integer powers. For example, <code>m^2</code> is area, <code>m/s^2</code> is acceleration, and <code>kg*m/s</code> is momentum. In ordinary numeric expressions, use <code>**</code> for exponentiation.</p>
+        <figure class="example">
+          <figcaption><span>Let multiplication and division carry dimensions</span></figcaption>
+          <pre><code data-run="compound-units">display(((4 m) * (3 m)) as m^2)
+display(((2 N) * (3 m)) as J)
+display(((150 m) / (30 s)) as m/s)</code></pre>
+          <div class="result"><span>Result</span><code>12 m²<br>6 J<br>5 m/s</code></div>
+        </figure>
+        <aside class="note"><strong>The unit is part of the calculation.</strong> Adding metres to centimetres is valid. Adding metres to seconds raises <code>UnitError</code>.</aside>
+
+        <h3>Distinguish temperatures from temperature changes</h3>
+        <p><code>degC</code>, <code>degF</code>, and <code>K</code> represent temperatures. Use <code>deltaC</code>, <code>deltaF</code>, or <code>deltaK</code> for temperature differences. In a heat-capacity unit such as <code>J/kg/deltaK</code>, the denominator describes a change in temperature.</p>
+        <figure class="example">
+          <figcaption><span>Compute a difference and use it in a heat calculation</span></figcaption>
+          <pre><code data-run="temperature">add physics
+const change = 30 degC - 20 degC
+display(change as deltaK)
+display(physics.sensibleHeat(2 kg, 4184 J/kg/deltaK, change))</code></pre>
+          <div class="result"><span>Result</span><code>10 ΔK<br>83680 J</code></div>
+        </figure>
+        <div class="table-wrap">
+          <table>
+            <caption>Common unit symbols in TUX</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Examples</th></tr></thead>
+            <tbody>
+              <tr><td>Length and area</td><td><code>nm</code>, <code>um</code>, <code>mm</code>, <code>cm</code>, <code>m</code>, <code>km</code>, <code>m^2</code></td></tr>
+              <tr><td>Mass, time, volume</td><td><code>mg</code>, <code>g</code>, <code>kg</code>, <code>ms</code>, <code>s</code>, <code>min</code>, <code>h</code>, <code>mL</code>, <code>L</code></td></tr>
+              <tr><td>Angle and frequency</td><td><code>deg</code>, <code>rad</code>, <code>turn</code>, <code>Hz</code>, <code>rad/s</code></td></tr>
+              <tr><td>Mechanics and electricity</td><td><code>N</code>, <code>J</code>, <code>Pa</code>, <code>W</code>, <code>V</code>, <code>A</code>, <code>ohm</code>, <code>F</code>, <code>H</code></td></tr>
+              <tr><td>Chemistry and temperature</td><td><code>mol</code>, <code>mmol</code>, <code>mol/L</code>, <code>g/mol</code>, <code>degC</code>, <code>K</code>, <code>deltaK</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="lesson-extension"><h3>Define a unit for your own calculation</h3>
+<p>Use <code>unit</code> at the top level, before the first use of the new symbol. Define it from a positive measurement in a supported non-temperature unit. A custom unit inherits the dimensions of that measurement.</p><figure class="example"><figcaption><span>Define a track lap and convert the distance</span></figcaption><pre><code data-run="custom-unit">unit lap = 400 m
+display(3 lap as km)
+const distance as m = 3 lap
+display(distance)</code></pre><div class="result"><span>Result</span><code>1.2 km<br>1200 m</code></div></figure></div>
+      <section id="symbolic"><h2>Symbolic mathematics</h2>
+
+<p>Keep variables in a formula as symbols with <code>as expression = { … }</code>. Use <code>expand</code>, <code>factor</code>, or <code>simplify</code> to transform supported expressions. <code>display.math</code> renders a mathematical expression and can show its work with <code>with steps</code>. <code>solve</code> handles supported forms of equations and systems.</p>
+<figure class="example"><figcaption><span>Expand a polynomial and show equation steps</span></figcaption><pre><code data-run="symbolic-math">const polynomial as expression = { (x + 2) * (x + 3) }
+expand { (x + 2) * (x + 3) }
+solve { 2*x + 3 == 11 } for x with steps</code></pre><div class="result"><span>Result</span><code>x² + 5x + 6<br>Solution: x = 4</code></div></figure><aside class="note"><strong>A symbolic expression preserves the formula.</strong> A regular numeric calculation evaluates its operands to a value. Use symbolic forms to inspect the algebra or show intermediate steps.</aside>
+      </section>
+
+      <section id="libraries">
+        <h2>Standard libraries</h2>
+        <p>Bring a library into a program with <code>add</code>, then call a function using <code>library.function(...)</code>. The prefix shows where the function comes from and lets different libraries use similar names.</p>
+        <figure class="example">
+          <figcaption><span>Calculate the mean of a sample</span></figcaption>
+          <pre><code data-run="library-import">add stats
+display(stats.mean([8, 10, 12]))</code></pre>
+          <div class="result"><span>Result</span><code>10</code></div>
+        </figure>
+
+        <h3>Science libraries</h3>
+        <p>The science libraries contain <strong>181 public functions</strong> in Tux Studio 0.13.9.128.</p>
+        <div class="library-list">
+          <article><div class="library-title"><h4><code>physics</code></h4><span>81 functions</span></div><p>Mechanics, fluids, thermodynamics, circuits, waves and optics, oscillations, and gravitation. Many calculations accept measurements in compatible units and return a measurement.</p></article>
+          <article><div class="library-title"><h4><code>chemistry</code></h4><span>50 functions</span></div><p>Amounts and molar masses, concentration and dilution, stoichiometry, acid–base calculations, chemical formulas, neutral equation balancing, and titration.</p></article>
+          <article><div class="library-title"><h4><code>biology</code></h4><span>50 functions</span></div><p>Population sampling and projection, biodiversity, classical inheritance, cohort life tables, and microscopy measurements.</p></article>
+        </div>
+
+        <h3>Math, data, and visualization</h3>
+        <dl class="library-summary">
+          <div><dt><code>math</code></dt><dd>General calculations, from rounding and trigonometry to numerical methods.</dd></div>
+          <div><dt><code>stats</code></dt><dd>Descriptive statistics, distributions, regression, and statistical tests.</dd></div>
+          <div><dt><code>geometry</code></dt><dd>Angles, distances, shapes, and coordinate calculations.</dd></div>
+          <div><dt><code>matrix</code> and <code>vector</code></dt><dd>Linear algebra, including matrix operations and vector products.</dd></div>
+          <div><dt><code>graph</code></dt><dd>Visualizations such as histograms, regression plots, and vector diagrams.</dd></div>
+        </dl>
+        <h3>Text, data formats, and utilities</h3>
+        <dl class="library-summary">
+          <div><dt><code>json</code>, <code>csv</code></dt><dd>Parse and serialize text. File-backed calls use the TUX workspace.</dd></div>
+          <div><dt><code>text</code>, <code>format</code>, <code>convert</code>, <code>validate</code></dt><dd>Transform strings, format numbers, convert basic types, and check input.</dd></div>
+          <div><dt><code>path</code>, <code>files</code></dt><dd>Work with path strings and permitted workspace files. Host-file access is separate and requires a grant.</dd></div>
+          <div><dt><code>date</code>, <code>time</code>, <code>random</code></dt><dd>Calendar calculations, time queries, and seeded or unseeded random draws.</dd></div>
+          <div><dt><code>console</code>, <code>collections</code>, <code>security</code></dt><dd>Output helpers, collection operations, and capability queries.</dd></div>
+        </dl>
+        <p>For example, you can parse rows, analyze values, and visualize the results in the same program.</p><figure class="example"><figcaption><span>Plot a histogram with explicit bin edges</span></figcaption><pre><code data-run="data-to-chart">add graph
+const readings = [1, 2, 2, 3, 3, 3]
+display(graph.histogram(readings, [0, 2, 4]))</code></pre><div class="result"><span>Result</span><code>A histogram with bins bounded by 0, 2, and 4 appears in Studio.</code></div></figure>
+        <aside class="note"><strong>Explore the full function list in Tux Studio.</strong> The Functions List lets you browse by library, search by name or explanation, and inspect examples and available TUX source.</aside>
+      </section>
+
+      <section id="exports"><h2>Exporting files</h2>
+
+<p>Use <code>!!export</code> in a TUX program to turn named results into files. An export group lists the values, then a category and a quoted format or slash-separated formats. You can add a filename, destination, and presentation style, or label individual items.</p>
+<figure class="example"><figcaption><span>Export the same result as CSV and JSON</span></figcaption><pre><code data-run="file-export">add physics
+const averageSpeed = physics.speed(150 m, 30 s)
+
+!!export {
+    averageSpeed label &quot;Average speed&quot; as Measurement(&quot;csv/json&quot;)
+        named &quot;speed-summary&quot;
+}</code></pre></figure>
+<p>This group requests <code>speed-summary.csv</code> and <code>speed-summary.json</code>. If no destination is supplied, Studio uses an <code>Exports</code> folder in the export context. <code>to "Reports"</code> sets a destination. <code>overwrite</code> explicitly permits replacing eligible files. By default Studio chooses an unused name if a file already exists.</p>
+<div class="table-wrap"><table><caption>Export categories and formats</caption><thead><tr><th scope="col">Categories</th><th scope="col">Formats</th></tr></thead><tbody>
+<tr><td><code>Number</code>, <code>Text</code>, <code>Boolean</code>, <code>Vector</code>, <code>Matrix</code>, <code>Geometry</code>, <code>Measurement</code>, <code>Report</code>, <code>Table</code>, <code>Statistics</code>, <code>Physics</code>, <code>Chemistry</code></td><td><code>txt</code>, <code>csv</code>, <code>json</code>, <code>xlsx</code>, <code>pdf</code>, <code>html</code>. A report containing graph data supports JSON, PDF, and HTML.</td></tr>
+<tr><td><code>Graph</code></td><td><code>json</code>, <code>pdf</code>, <code>html</code>, <code>png</code>, <code>jpg</code>, <code>svg</code>.</td></tr>
+</tbody></table></div>
+<p>Optional item metadata uses <code>label "…"</code> or <code>description "…"</code>. Group options include <code>named "…"</code>, <code>to "…"</code>, <code>style "…"</code>, and <code>overwrite</code>. Supported style names are <code>standard</code>, <code>scientific</code>, <code>minimal</code>, and <code>dark</code>.</p>
+<figure class="example"><figcaption><span>Queue an export for review in Studio</span></figcaption><pre><code data-run="deferred-export">const concentration = 0.5 mol/L
+!!export-wait to &quot;Reports&quot; {
+    concentration as Measurement(&quot;json&quot;) named &quot;concentration&quot;
+}</code></pre></figure><aside class="note"><strong>Use <code>!!export-wait</code> when you want to review the export first.</strong> Studio records a waiting export instead of writing it automatically. The source code records what to export and in which formats.</aside>
+      </section>
+
+      <section id="worked-example">
+        <h2>Worked example <span class="heading-break">From stock solution to final concentration</span></h2>
+        <p>You need 400 mL of a 0.5 mol/L solution and have a 2 mol/L stock. Find the amount of stock needed, then verify the target concentration using the solute amount and final volume.</p>
+        <figure class="example">
+          <figcaption><span>Use measurements through a chain of calculations</span></figcaption>
+          <pre><code data-run="worked-dilution">add chemistry
+
+const stock = 2 mol/L
+const target = 0.5 mol/L
+const finalVolume = 400 mL
+const stockVolume = chemistry.stockVolumeForDilution(
+    stock, target, finalVolume
+)
+
+const amount = chemistry.soluteAmount(stock, stockVolume)
+const concentration = chemistry.molarConcentration(amount, finalVolume)
+
+display(stockVolume as mL)
+display(concentration)</code></pre>
+          <div class="result"><span>Result</span><code>100 mL<br>0.5 mol/L</code></div>
+        </figure>
+        <aside class="note"><strong>Values carry their units through the entire program.</strong> Convert to millilitres for reporting. The concentration calculation can use the returned volume directly.</aside>
+      </section>
+
+      <section id="limits"><h2>Supported features and limits</h2>
+
+<p>This reference targets the 0.13.9.128 development preview. Some spellings are recognized by the editor or parser before the interpreter can execute them. A recognized keyword is a starting point for checking support.</p>
+<div class="table-wrap"><table><caption>Availability in the current interpreter</caption><thead><tr><th scope="col">Feature</th><th scope="col">Current behavior</th></tr></thead><tbody>
+<tr><td>Type unions, nullable values, and type-based blocks</td><td>Use <code>int | string</code>, <code>int?</code>, and <code>value is string { … }</code>.</td></tr>
+<tr><td><code>outer</code>, <code>check</code>, <code>guard</code>, <code>switch</code>, <code>using</code>, type alias declarations</td><td>These spellings have parser forms whose corresponding statement execution is unavailable in this preview. Use <code>if</code>, typed functions, and explicit scope or cleanup as appropriate.</td></tr>
+<tr><td>Additional type names</td><td>The registry also recognizes names such as <code>char</code>, <code>byte</code>, <code>bytes</code>, <code>buffer</code>, <code>set</code>, <code>array</code>, <code>matrix</code>, <code>stack</code>, <code>queue</code>, <code>deque</code>, <code>secret</code>, <code>path</code>, <code>result</code>, and <code>void</code>. These names do not all work as variable type annotations. Use lists for numeric vectors and lists of rows for matrix-library calls.</td></tr>
+<tr><td>Function and method limits</td><td>Generator contracts and method aliases are unavailable. Class member execution supports public members and overrides. Custom errors support a type and message.</td></tr>
+<tr><td>Numeric and execution limits</td><td>Exact fractions are bounded to 4,096 bits per numerator and denominator. The default runner budgets include 60 seconds of execution, a recursion depth of 40, and 100,000 bytes of output. A top-level <code>limits</code> block can select values within host policy. Linux workers also apply an operating-system memory limit.</td></tr>
+</tbody></table></div>
+
+      </section>
+
+      <section id="quick-reference">
+        <h2>Syntax at a glance</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Common TUX patterns</caption>
+            <thead><tr><th scope="col">To do this</th><th scope="col">Write</th></tr></thead>
+            <tbody>
+              <tr><td>Define a constant</td><td><code>const length = 12 m</code></td></tr>
+              <tr><td>Declare a typed variable</td><td><code>var count as int = 0</code></td></tr>
+              <tr><td>Use an exact fraction</td><td><code>fraction{1, 3}</code></td></tr>
+              <tr><td>Access the first element</td><td><code>values[0]</code></td></tr>
+              <tr><td>Loop through a list</td><td><code>for !item in values { … }</code></td></tr>
+              <tr><td>Define a typed function</td><td><code>func square(n as int) as int { return n * n }</code></td></tr>
+              <tr><td>Convert a measurement</td><td><code>250 mL as L</code></td></tr>
+              <tr><td>Import a library</td><td><code>add physics</code></td></tr>
+              <tr><td>Show a result</td><td><code>display(result)</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer"><p>TUX Language Documentation · Examples verified with Tux Studio 0.13.9.128</p><a href="#overview">Back to top</a></footer>
+    </main>
+  </div>
+</body>
+</html>
