@@ -1,46 +1,71 @@
-# Tux Studio 0.10.2.1 development preview
-On Debian-based Linux distributions (including Debian, Ubuntu, Linux Mint, and other compatible .deb-based systems), extract this kit and open a terminal in the extracted directory.
-Run `bash build-linux.sh` then `bash package-deb.sh`. Internet access is needed for the build. Install with `sudo apt install ./packages/TuxStudio.deb`.
-Launch from the application menu or `tux-studio`. Remove with `sudo apt remove tux-studio`. User settings are retained. File associations are registered as a supported handler, not forced as default.
-Build on the target distribution or a compatible older baseline. The installer targets .deb-based Linux distributions; compatibility depends on CPU architecture, system libraries and available dependencies. Linux Mint has been tested by the project user; other distributions have not yet been verified. This is a development preview, not a sandbox for untrusted code. Third-party dependency license notices must be audited before public redistribution.
+# Tux Studio 0.13.9.128 development preview
 
-## Source and architecture
+TUX is a programming language for mathematics, measurements, and scientific computing. It supports exact fractions, decimal and floating-point arithmetic, units written directly in expressions, symbolic calculations, and structured output. Tux Studio provides the desktop editor, console, graphing tools, and Functions List.
 
-TUX is an interpreted language with its own lexer, parser, semantic analyzer and runtime. Tux Studio is its graphical development environment. The complete current implementation is in [TuxStudio.py](TuxStudio.py). See [the source map](SOURCE_MAP.md) for navigation and [the language reference](docs/index.html) for syntax and implementation status.
+TUX was created by **Aleksandar Arsić**, a developer from Serbia. The TUX interpreter is implemented in Python. Tux Studio uses Python and PySide6 for its desktop interface.
+
+## Install Tux Studio
+
+Choose the release asset for your system. All four packages target x86-64, and the Linux builds require glibc 2.38 or later. The packages are unsigned. Compare the SHA-256 of the download with the matching entry in `SHA256SUMS` before installing.
+
+| Platform | Release asset | Install |
+| --- | --- | --- |
+| Debian, Ubuntu, and Linux Mint | `TuxStudio.deb` | `sudo apt install ./TuxStudio.deb` |
+| Arch Linux | `TuxStudio.pkg.tar.zst` | `sudo pacman -U ./TuxStudio.pkg.tar.zst` |
+| Fedora and compatible RPM-based distributions | `TuxStudio.rpm` | `sudo dnf install ./TuxStudio.rpm` |
+| openSUSE with compatible libraries | `TuxStudio.rpm` | `sudo zypper install ./TuxStudio.rpm` |
+| 64-bit Windows | `TuxStudio.exe` | Open the installer on Windows and follow the prompts. |
+
+On Linux, launch **Tux Studio** from the application menu or run `tuxstudio`. Remove the package with your package manager using the name `tuxstudio`. On Windows, launch Tux Studio from the Start menu and uninstall it through Windows Settings or the Start menu uninstall shortcut. The Windows installer includes its own Python and Qt runtime.
+
+The Linux package payloads were checked on Linux Mint. The Windows install, launch, TUX execution, and uninstall were checked in Wine. Native Windows and distribution-specific checks outside Linux Mint are pending.
+
+## First program
+
+Create a TUX document in Studio and choose **Run**.
 
 ```tux
-func double(n as int) as int with alias("twice") => n * 2
-5 |> twice() |> display()
+add physics
+
+const distance = 1.2 km + 300 m
+display(distance as m)
+display(physics.speed(distance, 2 min))
 ```
 
-Expected output: `10`.
+The console shows `1500 m` and `12.5 m/s`. TUX carries units through the calculation and checks that the dimensions used together are compatible.
 
-## Build from source
+## Learn TUX
 
-On Linux Mint or a compatible Debian-based system, install the build prerequisites if needed:
+- [Language documentation](docs/index.html) covers installation, syntax, types, units, generators, symbolic mathematics, and file exports.
+- [TUX Language Handbook](output/pdf/TUX-Language-Handbook.pdf) contains extended worked programs, unit tables, and the catalog of all 746 functions shown in Studio.
+- The Functions List in Studio is searchable by name and description. The science libraries contain 81 physics, 50 chemistry, and 50 biology functions.
 
-```bash
-sudo apt install python3 python3-venv python3-pip dpkg-dev
-bash build-linux.sh
-bash package-deb.sh
-sudo apt install ./packages/TuxStudio.deb
-```
+## Run from source
 
-To run the source directly:
+The interpreter, standard libraries, and Studio interface are in [TuxStudio_DEMO_0_13_9_128.py](TuxStudio_DEMO_0_13_9_128.py). See the [source map](SOURCE_MAP.md) for the main entry points.
+
+On Linux, run the development preview from the repository directory. The current source was tested with Python 3.12 and PySide6 6.8.3.
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python TuxStudio.py
+.venv/bin/python -m pip install PySide6==6.8.3 pyte==0.8.2
+.venv/bin/python TuxStudio_DEMO_0_13_9_128.py
 ```
 
-Run the headless function alias regression tests with `python3 alias-tests.py`. The executable smoke test runs automatically during the build. Dependency ranges are not locked, so builds are not guaranteed to be byte-for-byte reproducible.
+To check the source version without opening the GUI:
 
-## Publish documentation
+```bash
+.venv/bin/python TuxStudio_DEMO_0_13_9_128.py --version
+```
 
-Configure GitHub Pages to publish from the `docs/` directory on the default branch. Copy the locally built `packages/TuxStudio.deb` to `docs/TuxStudio.deb` to enable the existing download link. Add screenshots named `tux-studio-editor.png` and `tux-studio-console.png` in `docs/images/`. These binary assets are not supplied in this source archive.
+This is a development preview. Run programs you trust and check the language reference for version-specific support.
+
+## Publish documentation and releases
+
+Configure GitHub Pages to publish from the `docs/` directory on the default branch. The site uses static HTML, CSS, and JavaScript and needs no build step.
+
+Attach the installers and `SHA256SUMS` to the corresponding GitHub release. Review [LICENSING.md](LICENSING.md) before publishing the binaries.
 
 ## License and redistribution
 
-A project license has not yet been selected. Public source visibility does not itself grant permission to modify or redistribute the project. See [LICENSING.md](LICENSING.md) before publishing a release. The bundled dependency licenses and notices require a separate audit.
+A project license has not yet been selected. See [LICENSING.md](LICENSING.md) for the project status and third-party component notes.
