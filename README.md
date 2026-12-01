@@ -36,8 +36,8 @@ The console shows `1500 m` and `12.5 m/s`. TUX carries units through the calcula
 
 ## Learn TUX
 
-- [Language documentation]([docs/index.html](https://arsic1992.github.io/TuxStudio/)) covers installation, syntax, types, units, generators, symbolic mathematics, and file exports.
-- [TUX Language Handbook]([output/pdf/TUX-Language-Handbook.pdf](https://github.com/arsic1992/TuxStudio/blob/main/docs/TUX-Language-Handbook.pdf)) contains extended worked programs, unit tables, and the catalog of all 746 functions shown in Studio.
+- [Language documentation](https://arsic1992.github.io/TuxStudio/) covers installation, syntax, types, units, generators, symbolic mathematics, and file exports.
+- [TUX Language Handbook](https://github.com/arsic1992/TuxStudio/blob/main/docs/TUX-Language-Handbook.pdf) contains extended worked programs, unit tables, and the catalog of all 746 functions shown in Studio.
 - The Functions List in Studio is searchable by name and description. The science libraries contain 81 physics, 50 chemistry, and 50 biology functions.
 
 ## Run from source
