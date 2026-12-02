@@ -1,46 +1,37 @@
-# Source map for Tux Studio 0.13.9.128
+# Source map for Tux Studio 0.13.9.147
 
-The current development preview is implemented in [TuxStudio_DEMO_0_13_9_128.py](TuxStudio_DEMO_0_13_9_128.py). Use the links for this release or search by symbol when working on a later revision.
+The interpreter, standard libraries, and desktop editor are in [TuxStudio_DEMO_0_13_9_147.py](TuxStudio_DEMO_0_13_9_147.py). These line links target this build.
 
 ## Language frontend
 
 | Component | Source |
 | --- | --- |
-| Keywords, contextual words, types, and operators | [`TuxLanguageRegistry`](TuxStudio_DEMO_0_13_9_128.py#L43) |
-| Token and diagnostic records | [`TuxToken`](TuxStudio_DEMO_0_13_9_128.py#L51), [`TuxDiagnostic`](TuxStudio_DEMO_0_13_9_128.py#L60) |
-| Tokenization and literal scanning | [`TuxLexer`](TuxStudio_DEMO_0_13_9_128.py#L72) |
-| Syntax tree and symbolic-expression representation | [`TuxAstNode`](TuxStudio_DEMO_0_13_9_128.py#L178), [`TuxExpression`](TuxStudio_DEMO_0_13_9_128.py#L187) |
-| Grammar and expression precedence | [`TuxParser`](TuxStudio_DEMO_0_13_9_128.py#L354) |
-| Symbol resolution, type checks, and frontend diagnostics | [`TuxSemanticAnalyzer`](TuxStudio_DEMO_0_13_9_128.py#L1104) |
-| Serialize the syntax tree | [`tux_ast_export`](TuxStudio_DEMO_0_13_9_128.py#L1402) |
+| Keywords, types, operators, and project aliases | [`TuxLanguageRegistry`](TuxStudio_DEMO_0_13_9_147.py#L43), [`tux_project_keyword_config`](TuxStudio_DEMO_0_13_9_147.py#L336) |
+| Tokens, lexer, and syntax tree | [`TuxToken`](TuxStudio_DEMO_0_13_9_147.py#L51), [`TuxLexer`](TuxStudio_DEMO_0_13_9_147.py#L73), [`TuxAstNode`](TuxStudio_DEMO_0_13_9_147.py#L186), [`TuxParser`](TuxStudio_DEMO_0_13_9_147.py#L416) |
+| Name resolution, diagnostics, and AST export | [`TuxSemanticAnalyzer`](TuxStudio_DEMO_0_13_9_147.py#L1175), [`tux_ast_export`](TuxStudio_DEMO_0_13_9_147.py#L1513) |
 
 ## Runtime and libraries
 
 | Component | Source |
 | --- | --- |
-| Unit dimensions and conversion | [`tux_unit_info`](TuxStudio_DEMO_0_13_9_128.py#L312), [`tux_unit_convert`](TuxStudio_DEMO_0_13_9_128.py#L340) |
-| Errors, measurements, and generators | [`TuxFault`](TuxStudio_DEMO_0_13_9_128.py#L1414), [`TuxMeasurement`](TuxStudio_DEMO_0_13_9_128.py#L1429), [`TuxGenerator`](TuxStudio_DEMO_0_13_9_128.py#L1446) |
-| Functions, objects, and module containers | [`TuxFunction`](TuxStudio_DEMO_0_13_9_128.py#L1515), [`TuxClass`](TuxStudio_DEMO_0_13_9_128.py#L1520), [`TuxModule`](TuxStudio_DEMO_0_13_9_128.py#L1543) |
-| Capabilities and runtime checks | [`TuxCapabilityRegistry`](TuxStudio_DEMO_0_13_9_128.py#L1547) |
-| Interpretation and standard library registration | [`TuxInterpreter`](TuxStudio_DEMO_0_13_9_128.py#L1856), [`load_module`](TuxStudio_DEMO_0_13_9_128.py#L1948), [`run`](TuxStudio_DEMO_0_13_9_128.py#L6917) |
-| Chemistry formula parsing and equation balancing | [`tux_chemical_formula`](TuxStudio_DEMO_0_13_9_128.py#L1724), [`tux_balance_chemical_equation`](TuxStudio_DEMO_0_13_9_128.py#L1824) |
-| Embedded science implementations | [Physics](TuxStudio_DEMO_0_13_9_128.py#L12469), [Chemistry](TuxStudio_DEMO_0_13_9_128.py#L13711), [Biology](TuxStudio_DEMO_0_13_9_128.py#L14385) |
-| Embedded source lookup and compatibility functions | [`tux_native_source`](TuxStudio_DEMO_0_13_9_128.py#L14979), [`TUX_COMPATIBILITY_FUNCTIONS`](TuxStudio_DEMO_0_13_9_128.py#L15027) |
-| Function descriptions and examples | [`TUX_FUNCTION_DOCUMENTATION`](TuxStudio_DEMO_0_13_9_128.py#L15085) |
+| Measurement arithmetic and conversion | [`tux_unit_info`](TuxStudio_DEMO_0_13_9_147.py#L374), [`tux_unit_convert`](TuxStudio_DEMO_0_13_9_147.py#L402) |
+| Interpreter, functions, and generators | [`TuxInterpreter`](TuxStudio_DEMO_0_13_9_147.py#L1967), [`TuxFunction`](TuxStudio_DEMO_0_13_9_147.py#L1626), [`TuxGenerator`](TuxStudio_DEMO_0_13_9_147.py#L1557) |
+| Call execution and outer bindings | [`invoke`](TuxStudio_DEMO_0_13_9_147.py#L6431), [`mark_outer`](TuxStudio_DEMO_0_13_9_147.py#L6401), [`publish_outer`](TuxStudio_DEMO_0_13_9_147.py#L6414) |
+| Standard library registration and embedded sources | [`load_module`](TuxStudio_DEMO_0_13_9_147.py#L2063), [`tux_native_source`](TuxStudio_DEMO_0_13_9_147.py#L15507), [`TUX_FUNCTION_DOCUMENTATION`](TuxStudio_DEMO_0_13_9_147.py#L15613) |
+| Package archives, installation, and imports | [`tux_read_package`](TuxStudio_DEMO_0_13_9_147.py#L7167), [`tux_install_package`](TuxStudio_DEMO_0_13_9_147.py#L7305), [`tux_installed_package`](TuxStudio_DEMO_0_13_9_147.py#L7369), [`tux_uninstall_package`](TuxStudio_DEMO_0_13_9_147.py#L7275), [`tux_module_snapshots`](TuxStudio_DEMO_0_13_9_147.py#L7428) |
+| Worker and export pipeline | [`tux_worker_main`](TuxStudio_DEMO_0_13_9_147.py#L8293), [`tux_process_run`](TuxStudio_DEMO_0_13_9_147.py#L9025), [`tux_prepare_exports`](TuxStudio_DEMO_0_13_9_147.py#L8969) |
 
-## Projects, worker, and Studio
+## Tux Studio
 
 | Component | Source |
 | --- | --- |
-| Local module resolution and imports | [`load_local`](TuxStudio_DEMO_0_13_9_128.py#L4788), [`import_modules`](TuxStudio_DEMO_0_13_9_128.py#L4805), [`tux_module_snapshots`](TuxStudio_DEMO_0_13_9_128.py#L6986) |
-| Project configuration and entry point | [`tux_project_config`](TuxStudio_DEMO_0_13_9_128.py#L7871), [`tux_project_entry`](TuxStudio_DEMO_0_13_9_128.py#L7884) |
-| Worker transport | [`tux_wire_write`](TuxStudio_DEMO_0_13_9_128.py#L6945), [`tux_wire_read`](TuxStudio_DEMO_0_13_9_128.py#L6952) |
-| Worker startup and resource limits | [`tux_worker_main`](TuxStudio_DEMO_0_13_9_128.py#L7827), [`tux_worker_command`](TuxStudio_DEMO_0_13_9_128.py#L7865), [`tux_os_limits`](TuxStudio_DEMO_0_13_9_128.py#L6967) |
-| Worker communication and export processing | [`tux_process_run`](TuxStudio_DEMO_0_13_9_128.py#L8499), [`tux_prepare_exports`](TuxStudio_DEMO_0_13_9_128.py#L8443) |
-| Editor analysis and syntax highlighting | [`TuxSyntaxHighlighter`](TuxStudio_DEMO_0_13_9_128.py#L22944), [`TuxEditorLanguage`](TuxStudio_DEMO_0_13_9_128.py#L22984) |
-| Main window and entry point | [`Studio`](TuxStudio_DEMO_0_13_9_128.py#L23707), [`main`](TuxStudio_DEMO_0_13_9_128.py#L26353) |
-| Run action, Functions List, and Export Manager | [`run_tux`](TuxStudio_DEMO_0_13_9_128.py#L25318), [`functions_list`](TuxStudio_DEMO_0_13_9_128.py#L23908), [`export_manager`](TuxStudio_DEMO_0_13_9_128.py#L23993) |
+| Main window and entry point | [`Studio`](TuxStudio_DEMO_0_13_9_147.py#L24770), [`main`](TuxStudio_DEMO_0_13_9_147.py#L27213) |
+| Project scaffolding, history, and tab restoration | [`tux_create_project`](TuxStudio_DEMO_0_13_9_147.py#L8383), [`open_recent_project`](TuxStudio_DEMO_0_13_9_147.py#L27573), [`restore_workspace_tabs`](TuxStudio_DEMO_0_13_9_147.py#L27607) |
+| Workspace search | [`tux_search_project`](TuxStudio_DEMO_0_13_9_147.py#L23601), [`show_project_search`](TuxStudio_DEMO_0_13_9_147.py#L26982) |
+| Editor analysis, suggestions, and navigation | [`TuxEditorLanguage`](TuxStudio_DEMO_0_13_9_147.py#L23652), [`show_completion`](TuxStudio_DEMO_0_13_9_147.py#L24071), [`finish_definition`](TuxStudio_DEMO_0_13_9_147.py#L23905) |
+| Function hints and source viewer | [`tux_library_signature`](TuxStudio_DEMO_0_13_9_147.py#L23565), [`update_function_hint`](TuxStudio_DEMO_0_13_9_147.py#L23768), [`show_function_source`](TuxStudio_DEMO_0_13_9_147.py#L24997) |
+| Package installation and management dialogs | [`install_package`](TuxStudio_DEMO_0_13_9_147.py#L26577), [`manage_installed_packages`](TuxStudio_DEMO_0_13_9_147.py#L26416), [`insert_package_import`](TuxStudio_DEMO_0_13_9_147.py#L26546) |
 
-Studio prepares the source and accessible local modules, then starts a separate worker. The worker lexes, parses, analyzes, validates policy, and interprets the program. It sends output, diagnostics, graphics, and export plans back to Studio. The development preview is intended for programs you trust.
+Studio launches a separate TUX worker with the current source and required module snapshots. The worker sends console output, diagnostics, graphics, and export plans back to Studio.
 
-The [language reference](docs/index.html) explains supported syntax and preview limits. The [handbook](output/pdf/TUX-Language-Handbook.pdf) adds worked examples and the function catalog. Use the runtime source to resolve questions about what this version executes.
+See the [language documentation](index.html) and [TUX Language Handbook](docs/TUX-Language-Handbook.pdf).
