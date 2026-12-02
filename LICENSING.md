@@ -4,7 +4,11 @@
 
 This file grants no license for the project’s own material. A project license has not yet been selected. The copyright holder should approve the scope and text of any license before adding a `LICENSE` file. Visibility in a public repository does not itself grant permission to modify or redistribute the source. [GitHub’s guidance on repository licensing](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
 
-## Third-party components in 0.13.9.128
+## Running 0.13.9.147 from source
+
+This release update supplies the Python source and documentation. The [README](README.md#run-from-source) lists the runtime dependencies used for local development, including PySide6 for the interface, pyte for terminal emulation, and Pillow, ReportLab, and openpyxl for export features. Each dependency retains its own license.
+
+## Third-party components in the earlier 0.13.9.128 installers
 
 Third-party components keep their own licenses. The component list below is a starting point for reviewing the release artifacts.
 
