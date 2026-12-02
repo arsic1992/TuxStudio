@@ -23,6 +23,7 @@
       <nav aria-label="Documentation chapters">
         <p class="nav-heading">Start here</p>
         <a href="#overview" aria-current="location">Overview</a>
+        <a href="#release-updates">What’s new</a>
         <a href="#installation">Installation</a>
         <a href="#first-program">Your first program</a>
         <p class="nav-heading">Learn the language</p>
@@ -77,6 +78,21 @@ display(distance <span class="keyword">as</span> <span class="unit">m</span>)</c
       </div>
 
       <aside><strong>Read full documentation on Tux programming language here: <a href="https://github.com/arsic1992/TuxStudio/blob/main/docs/TUX-Language-Handbook.pdf" target="_blank">https://github.com/arsic1992/TuxStudio/blob/main/docs/TUX-Language-Handbook.pdf</a></strong></aside>
+
+      <section id="release-updates" aria-labelledby="release-updates-title">
+        <h2 id="release-updates-title">What’s new in Tux Studio 0.13.9.147</h2>
+        <p>This update covers changes since 0.13.9.128. The chapters below describe the original preview. Use this section for the current status of features such as <code>outer</code> and package installation.</p>
+        <ul>
+          <li><strong>New Project.</strong> Create an editable project draft, run it before saving, then choose where to create its folder with Save As. Studio creates <code>src/main.tux</code>, <code>exports/</code>, <code>libraries/</code>, and the two project TOML files.</li>
+          <li><strong>Recent Projects.</strong> Reopen a workspace from the File menu and restore its open tabs, active file, and cursor positions.</li>
+          <li><strong>Search in Project.</strong> Press <kbd>Ctrl+Shift+F</kbd> to search TUX files across the workspace, including unsaved edits in open files. Choose a result to jump to the match.</li>
+          <li><strong>Code completion and function hints.</strong> Get suggestions for TUX names, units, and standard-library members. While writing a call, see its signature and the argument you are entering.</li>
+          <li><strong>Go to Definition and Open Function Source.</strong> Use <kbd>F12</kbd> to jump to a declaration in the current file. Use <kbd>Ctrl+Enter</kbd> on a function to view its implementation.</li>
+          <li><strong>The <code>outer</code> keyword.</strong> Publish a parameter or existing local variable to the caller after a function returns successfully.</li>
+          <li><strong>Project keyword aliases.</strong> Add alternative keyword spellings in <code>tux-keywords.toml</code>. Standard TUX spellings remain available.</li>
+          <li><strong>Install and manage libraries.</strong> Install a package from a local ZIP or an HTTPS release URL. Its source appears under <code>libraries/</code>. Use Installed Packages to insert an import, view the source, or uninstall the package.</li>
+        </ul>
+      </section>
 
       <section id="installation"><h2>Installation</h2>
 
