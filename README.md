@@ -1,12 +1,23 @@
-# Tux Studio 0.13.9.128 development preview
+# Tux Studio 0.13.9.147 development preview
 
 TUX is a programming language for mathematics, measurements, and scientific computing. It supports exact fractions, decimal and floating-point arithmetic, units written directly in expressions, symbolic calculations, and structured output. Tux Studio provides the desktop editor, console, graphing tools, and Functions List.
 
 TUX was created by **Aleksandar Arsić**, a developer from Serbia. The TUX interpreter is implemented in Python. Tux Studio uses Python and PySide6 for its desktop interface.
 
+## What’s new in 0.13.9.147
+
+- Create a project, run it before saving, and reopen it with its tabs and cursor positions restored.
+- Search across the workspace, including unsaved edits.
+- Use autocomplete and function hints. Press **F12** to jump to a declaration or **Ctrl+Enter** to view a function's implementation.
+- Use `outer` to make a local variable or parameter available to the caller after a successful return.
+- Define project-specific keyword aliases with `tux-keywords.toml`.
+- Install packages from a local ZIP or an HTTPS release URL. Open **Packages → Installed Packages…** to insert an import, browse source, or uninstall.
+
+See the [documentation update](https://arsic1992.github.io/TuxStudio/#release-updates) for details.
+
 ## Install Tux Studio
 
-Choose the release asset for your system. All four packages target x86-64, and the Linux builds require glibc 2.38 or later. The packages are unsigned. Compare the SHA-256 of the download with the matching entry in `SHA256SUMS` before installing.
+For 0.13.9.147, use the [source instructions below](#run-from-source). The existing [v1.0.0 installers](https://github.com/arsic1992/TuxStudio/releases/tag/v1.0.0) are for the earlier 0.13.9.128 build. Choose the earlier release asset for your system if you want its platform installer. All four packages target x86-64, and the Linux builds require glibc 2.38 or later. The earlier packages are unsigned.
 
 | Platform | Release asset | Install |
 | --- | --- | --- |
@@ -42,29 +53,29 @@ The console shows `1500 m` and `12.5 m/s`. TUX carries units through the calcula
 
 ## Run from source
 
-The interpreter, standard libraries, and Studio interface are in [TuxStudio_DEMO_0_13_9_128.py](TuxStudio_DEMO_0_13_9_128.py). See the [source map](SOURCE_MAP.md) for the main entry points.
+The interpreter, standard libraries, and Studio interface are in [TuxStudio_DEMO_0_13_9_147.py](TuxStudio_DEMO_0_13_9_147.py). See the [source map](SOURCE_MAP.md) for the main entry points.
 
 On Linux, run the development preview from the repository directory. The current source was tested with Python 3.12 and PySide6 6.8.3.
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install PySide6==6.8.3 pyte==0.8.2
-.venv/bin/python TuxStudio_DEMO_0_13_9_128.py
+.venv/bin/python -m pip install PySide6==6.8.3 pyte==0.8.2 Pillow==13.0.0 reportlab==5.1.2 openpyxl==3.1.5
+.venv/bin/python TuxStudio_DEMO_0_13_9_147.py
 ```
 
 To check the source version without opening the GUI:
 
 ```bash
-.venv/bin/python TuxStudio_DEMO_0_13_9_128.py --version
+.venv/bin/python TuxStudio_DEMO_0_13_9_147.py --version
 ```
 
 This is a development preview. Run programs you trust and check the language reference for version-specific support.
 
 ## Publish documentation and releases
 
-Configure GitHub Pages to publish from the `docs/` directory on the default branch. The site uses static HTML, CSS, and JavaScript and needs no build step.
+The current GitHub Pages site serves `index.html` from the root of the default branch. The site uses static HTML, CSS, and JavaScript and needs no build step.
 
-Attach the installers and `SHA256SUMS` to the corresponding GitHub release. Review [LICENSING.md](LICENSING.md) before publishing the binaries.
+Use [RELEASE_NOTES.md](RELEASE_NOTES.md) for the 0.13.9.147 release description. Review [LICENSING.md](LICENSING.md) when preparing future platform installers.
 
 ## License and redistribution
 
